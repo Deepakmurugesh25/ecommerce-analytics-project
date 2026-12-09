@@ -1,30 +1,79 @@
-# Olist E-Commerce Analytics | Business Intelligence Portfolio
+# Olist E-Commerce Analytics
 
-An AI-assisted portfolio rebuild of an original group training case study, using the supplied Olist Brazilian marketplace CSV data (2016–2018). This is an educational analysis, not a commercial engagement with Olist or a claim of sole authorship of the original group work.
+## About the project
 
-## Dashboard
-Open [index.html](index.html) after downloading it, or enable GitHub Pages from main / root to serve the interactive dashboard. Select a purchase year to explore sales, payments, fulfillment and reviews.
+This project grew out of a group business analytics training assignment on the Brazilian Olist marketplace. The idea is simple: use order, payment and customer review data to understand how an online marketplace performs and where it could improve.
 
-## Key findings (all years)
-| Metric | Value |
-|---|---:|
+This portfolio version revisits the original analysis with Python and an interactive Streamlit dashboard. The dashboard lets readers explore the numbers by year without needing to work through the original spreadsheets.
+
+## What the dashboard covers
+
+- Sales trends and the best-performing product categories
+- Regional sales and purchasing activity in São Paulo
+- Payment methods and weekday versus weekend spending
+- Delivery times, late orders and customer reviews
+- Data quality and the number of records behind each metric
+
+## Tools used
+
+Python, pandas, Plotly and Streamlit. The original training project also used Excel, SQL, Power BI and Tableau.
+
+## What the data shows
+
+| Metric | All years (2016–2018) |
+| --- | ---: |
 | Orders | 99,441 |
 | Item sales (excluding freight) | R$13,591,643.70 |
 | Recorded payments | R$16,008,872.12 |
-| Mean payment per paid order | R$160.99 |
-| Delivered status | 97.02% |
-| Mean valid delivery duration | 12.56 days |
-| Late deliveries | 6.77% |
-| Latest review mean | 4.09/5 |
+| Average payment per paid order | R$160.99 |
+| Orders marked delivered | 97.02% |
+| Average valid delivery time | 12.56 days |
+| Late delivery rate | 6.77% |
+| Average latest review score | 4.09 / 5 |
 
-## Methodology
-Orders are the primary grain. Aggregate payment and item facts separately by order before joining. Use the latest review by answer timestamp per order. Delivery duration is elapsed time from purchase to customer delivery, restricted to delivered orders with nonnegative durations. Late means actual delivery calendar date exceeds estimated calendar date. Payment and item totals include all order statuses and do not represent net realized revenue. Year filters refer to purchase year; boundary years are incomplete. Category sales use item grain. Payment method five-star counts are distinct orders per method and may overlap. Weekday totals are not normalized by number of days. São Paulo city item prices and mean order payments use different grains.
+Health and beauty was the largest product category by item sales. Credit cards accounted for most recorded payments. Another interesting finding was that orders with lower customer ratings tended to take longer to arrive. This is worth investigating further, although the data does not prove that delivery delays alone caused the lower ratings.
 
-## Recommendations
-Investigate seller/carrier delays; monitor promised-date performance; examine inventory availability for high-value categories; test promotions using per-day normalized metrics. Delivery and review associations are descriptive, not causal. No implemented commercial improvements are claimed.
+## How the analysis works
 
-## Reproduction
-Download the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), install pandas, and run `python build_data.py /path/to/csv-folder --output data.js`. Open the dashboard locally. The committed HTML embeds the aggregate snapshot; to refresh it replace the `const DATA=...;` script with the generated data.js contents.
+The source data is spread across several tables. Payments and item prices are first summed separately for each order, so joining them does not accidentally multiply sales figures. Where an order has multiple reviews, the latest one is used.
 
-## Data and attribution
-Source: Olist, Brazilian E-Commerce Public Dataset, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Aggregate adaptation is shared under the same license for noncommercial educational use. Raw customer records, reviews, original group slides and proprietary BI workbooks are excluded. Individual contribution to the original group work has not been independently established. The new dashboard and analysis were developed with AI assistance.
+Delivery time is measured from purchase to customer delivery for orders marked delivered, excluding missing or negative durations. An order is late when the actual delivery date falls after the estimated date. Missing values are excluded from the relevant averages.
+
+Item sales exclude freight. Recorded payments include all order statuses and should not be treated as net revenue. Weekday and weekend totals are not adjusted for the number of days in each group. Five-star order counts by payment method may overlap. The first and last years are incomplete.
+
+## Run the dashboard locally
+
+Clone the repository and open its folder in a terminal:
+
+```bash
+git clone https://github.com/Deepakmurugesh25/ecommerce-analytics-project.git
+cd ecommerce-analytics-project
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+The dashboard reads the included aggregate JSON file, so the raw dataset is not needed to explore it.
+
+To recalculate the metrics, download the original [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), extract the CSV files and run:
+
+```bash
+python build_data.py /path/to/csv-folder
+```
+
+## Repository guide
+
+- `app.py` — interactive Python dashboard
+- `build_data.py` — data preparation and KPI calculations
+- `data/summary.json` — aggregated results
+- `requirements.txt` — Python dependencies
+- `index.html` — earlier standalone dashboard, retained as an optional preview
+
+## Business recommendations
+
+Investigate delivery delays by seller and carrier, review stock availability in popular categories, and test promotions using average daily spending rather than raw weekday and weekend totals.
+
+## Source and credits
+
+The original work was a group training project. This portfolio redevelopment uses AI-assisted Python code and documentation; it is not a claim of sole authorship or work commissioned by Olist. The recommendations are analytical suggestions, not implemented commercial improvements.
+
+Data: Olist Brazilian E-Commerce Public Dataset, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The aggregate data adaptation is shared under the same license. Raw customer records, original group submissions and proprietary BI files are not included.
