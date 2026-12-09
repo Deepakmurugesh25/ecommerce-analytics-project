@@ -4,7 +4,7 @@
 
 This project grew out of a group business analytics training assignment on the Brazilian Olist marketplace. The idea is simple: use order, payment and customer review data to understand how an online marketplace performs and where it could improve.
 
-This portfolio version revisits the original analysis with Python and an interactive Streamlit dashboard. The dashboard lets readers explore the numbers by year without needing to work through the original spreadsheets.
+The original project covered Excel, Power BI, Tableau and MySQL. This portfolio version extends that work with Python and an interactive Streamlit dashboard. The dashboard lets readers explore the numbers by year without needing to work through the original spreadsheets.
 
 ## What the dashboard covers
 
@@ -66,7 +66,13 @@ python build_data.py /path/to/csv-folder
 - `build_data.py` — data preparation and KPI calculations
 - `data/summary.json` — aggregated results
 - `requirements.txt` — Python dependencies
-- `index.html` — earlier standalone dashboard, retained as an optional preview
+- `data/README.md` — original CSV download instructions and dataset verification
+- `sql/analysis.sql` — revised MySQL 8 queries for the five original business questions
+- `dashboards/README.md` — Excel, Power BI and Tableau dashboard inventory and rebuild guide
+
+## Original BI work and Python extension
+
+The supplied original group project includes Excel, Power BI and Tableau dashboards, plus MySQL queries. Those native workbooks are not published here because individual redistribution rights and embedded data have not been verified. The dashboard guide documents their scope. Python is an additional portfolio enhancement, not a replacement for the original tools.
 
 ## Business recommendations
 
