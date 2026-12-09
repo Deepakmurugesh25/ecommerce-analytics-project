@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.env
+*.csv
+*.zip
+*.pbix
+*.twbx
+.streamlit/secrets.toml
