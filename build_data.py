@@ -1,8 +1,12 @@
-import argparse, json, zipfile
+"""Prepare order-level metrics from the original Olist CSV tables."""
+import argparse
+import json
+import zipfile
 from pathlib import Path
 import pandas as pd
 
 def build(source):
+    # Read the original CSVs from a folder or ZIP archive.
     root=Path(source)
     z=zipfile.ZipFile(root) if root.is_file() else None
     def read(name,cols=None):
@@ -31,6 +35,7 @@ def build(source):
     o['late']=(delivered.dt.normalize()>eta.dt.normalize()).where(o.days.notna() & eta.notna())
     r=r.sort_values('review_answer_timestamp',kind='stable').drop_duplicates('order_id',keep='last')
     o=o.merge(r[['order_id','review_score']],on='order_id',how='left',validate='one_to_one')
+    # Summarize each payment and item table before joining to avoid inflated totals.
     o=o.merge(pmt.groupby('order_id').payment_value.sum().rename('paid'),on='order_id',how='left',validate='one_to_one')
     o=o.merge(i.groupby('order_id').price.sum().rename('sales'),on='order_id',how='left',validate='one_to_one')
     i=i.merge(prod.merge(tr,on='product_category_name',how='left',validate='many_to_one'),on='product_id',how='left',validate='many_to_one')
@@ -54,6 +59,8 @@ def build(source):
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('source')
-    ap.add_argument('--output',default='data.js')
+    ap.add_argument('--output',default='data/summary.json')
     args=ap.parse_args()
-    Path(args.output).write_text('const DATA='+json.dumps(build(args.source),separators=(',',':'),allow_nan=False)+';\n',encoding='utf-8')
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(build(args.source), indent=2, allow_nan=False) + '\n', encoding='utf-8')
